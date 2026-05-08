@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta name="theme-color" content="#0E1318">
+  <title>ZERO.net — Error</title>
+  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/error.css?v=8">
+</head>
+<body>
+
+  <div class="container error-card">
+
+    <div class="brand">
+      ZERO<span class="dot"></span>net
+    </div>
+
+    <div class="error-icon" aria-hidden="true">
+      <svg width="38" height="38" style="width:38px;height:38px;display:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+        <line x1="12" y1="9" x2="12" y2="13"/>
+        <line x1="12" y1="17" x2="12.01" y2="17"/>
+      </svg>
+    </div>
+
+    <div class="error-code">Login gagal</div>
+
+    $(if error == "invalid username or password")
+      <h1 class="error-title">Username atau password salah</h1>
+      <p class="error-detail">Periksa kembali data login anda lalu coba lagi.</p>
+    $(elif error == "user has reached uptime limit")
+      <h1 class="error-title">Masa aktif sudah habis</h1>
+      <p class="error-detail">Silahkan beli voucher baru untuk melanjutkan.</p>
+    $(elif error == "user has reached traffic limit")
+      <h1 class="error-title">Kuota sudah habis</h1>
+      <p class="error-detail">Silahkan beli voucher baru untuk melanjutkan.</p>
+    $(elif error == "user already logged in")
+      <h1 class="error-title">Akun masih aktif di perangkat lain</h1>
+      <p class="error-detail">Logout dari perangkat sebelumnya, lalu coba lagi.</p>
+    $(elif error == "session timeout")
+      <h1 class="error-title">Masa aktif sudah habis</h1>
+      <p class="error-detail">Sesi anda telah berakhir. Silahkan login kembali.</p>
+    $(else)
+      <h1 class="error-title">Terjadi kesalahan</h1>
+      <p class="error-detail">$(error)</p>
+    $(endif)
+
+    <a href="$(link-login)" class="btn btn-primary">Kembali ke Login</a>
+
+    <div class="foot">
+      <div class="foot-title">Bantuan &amp; Layanan</div>
+      <div class="foot-numbers">
+        <span>0813-4777-7085</span>
+        <span>0831-5198-4977</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

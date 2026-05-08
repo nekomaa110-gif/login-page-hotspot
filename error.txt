@@ -1,0 +1,47 @@
+# internal-error
+internal-error = TERJADI KESALAHAN SISTEM ($(error-orig))
+
+# config-error
+config-error = KONFIGURASI HOTSPOT BERMASALAH ($(error-orig))
+
+# not-logged-in
+not-logged-in = ANDA BELUM LOGIN (IP ANDA: $(ip))
+
+# ippool-empty
+ippool-empty = TIDAK BISA MEMBERIKAN IP - SELURUH IP DI POOL TELAH TERPAKAI
+
+# shutting-down
+shutting-down = LAYANAN HOTSPOT SEDANG DIMATIKAN
+
+# user-session-limit
+user-session-limit = AKUN $(username) SEDANG DIGUNAKAN DI PERANGKAT LAIN
+
+# license-session-limit
+license-session-limit = JUMLAH PENGGUNA TELAH MENCAPAI BATAS LISENSI ($(error-orig))
+
+# wrong-mac-username
+wrong-mac-username = USERNAME TIDAK SESUAI ($(username)): BUKAN MAC ADDRESS ANDA
+
+# chap-missing
+chap-missing = BROWSER TIDAK MENGIRIM DATA LOGIN. AKTIFKAN JAVASCRIPT DAN COBA LAGI
+
+# invalid-username
+invalid-username = USERNAME ATAU PASSWORD SALAH
+
+# invalid-mac
+invalid-mac = AKUN $(username) TIDAK DIZINKAN LOGIN DARI PERANGKAT INI
+
+# uptime-limit
+uptime-limit = AKUN $(username) TELAH MENCAPAI BATAS WAKTU PENGGUNAAN
+
+# traffic-limit
+traffic-limit = AKUN $(username) TELAH MENCAPAI BATAS KUOTA
+
+# radius-timeout
+radius-timeout = SERVER AUTENTIKASI TIDAK MERESPON. COBA LAGI NANTI
+
+# auth-in-progress
+auth-in-progress = LOGIN SEDANG DIPROSES. MOHON TUNGGU SEBENTAR
+
+# radius-reply
+radius-reply = $(error-orig)
