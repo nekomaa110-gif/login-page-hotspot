@@ -1,0 +1,246 @@
+/* =========================================================
+   ZERO.net — Hotspot UI
+   60:30:10 Composition
+   60%  #0E1318 (deep slate / dark surface)        — dominant
+   30%  #E8EBEF (warm off-white / text & lines)    — secondary
+   10%  #3B82F6 (royal blue)                       — accent
+   semantic: #E04848 (error / disconnect)
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* 60% — dominant */
+  --bg-0: #0E1318;
+  --bg-1: #161C24;
+  --bg-2: #1E2630;
+  --line: rgba(232, 235, 239, 0.10);
+  --line-2: rgba(232, 235, 239, 0.18);
+
+  /* 30% — secondary */
+  --ink: #E8EBEF;
+  --ink-soft: rgba(232, 235, 239, 0.72);
+  --ink-mute: rgba(232, 235, 239, 0.48);
+  --ink-faint: rgba(232, 235, 239, 0.28);
+
+  /* 10% — accent */
+  --accent: #3B82F6;
+  --accent-2: #60A5FA;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-line: rgba(59, 130, 246, 0.55);
+
+  /* semantic */
+  --danger: #E04848;
+  --danger-soft: rgba(224, 72, 72, 0.14);
+
+  --radius: 14px;
+  --radius-s: 10px;
+
+  --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* dark wash so background is dominantly slate, not bg image */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(14, 19, 24, 0.55) 0%, rgba(14, 19, 24, 0.88) 60%, rgba(14, 19, 24, 0.96) 100%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   CARD (shared shell)
+   ========================================================= */
+.container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(180deg, rgba(30, 38, 48, 0.78) 0%, rgba(22, 28, 36, 0.82) 100%);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 28px 26px 24px;
+  box-shadow:
+    0 24px 60px -20px rgba(0, 0, 0, 0.7),
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* thin top accent bar — the 10% */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+.brand {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin: 4px 0 22px;
+  font-family: var(--font);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: var(--ink);
+}
+
+.brand .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  align-self: bottom;
+  margin: 0 2px;
+  box-shadow: 0 0 12px var(--accent-line);
+}
+
+.brand .tld {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink-mute);
+  letter-spacing: 2px;
+  margin-left: 2px;
+}
+
+/* =========================================================
+   SHARED button base
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 13px 18px;
+  border: none;
+  border-radius: var(--radius-s);
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent-2) 0%, var(--accent) 100%);
+  color: #FFFFFF;
+  box-shadow:
+    0 8px 22px -8px rgba(59, 130, 246, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #7AB1FF 0%, #4F8FF7 100%);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 12px -6px rgba(59, 130, 246, 0.6);
+}
+
+.btn-ghost {
+  background: rgba(59, 130, 246, 0.08);
+  color: var(--accent-2);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.btn-ghost:hover {
+  background: rgba(232, 235, 239, 0.10);
+  border-color: var(--ink-faint);
+}
+
+.btn-ghost:active {
+  transform: scale(0.98);
+}
+
+/* keep destructive affordance: outlined blue with subtle danger hover */
+.btn-danger {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.btn-danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(224, 72, 72, 0.55);
+}
+
+.btn-danger:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================
+   FOOTER (contact strip)
+   ========================================================= */
+.foot {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+
+.foot-title {
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+
+.foot-numbers {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.foot-numbers span::before {
+  content: "•";
+  color: var(--accent);
+  margin-right: 6px;
+}

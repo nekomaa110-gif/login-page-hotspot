@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <meta name="theme-color" content="#0E1318">
+  <title>ZERO.net — Login</title>
+  <link rel="stylesheet" href="css/main.css?v=8">
+  <link rel="stylesheet" href="css/login.css?v=8">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="brand">
+      ZERO<span class="dot"></span>net
+    </div>
+
+    <!-- TAB 2 MODE 
+    <div class="login-type" role="tablist">
+      <button type="button" id="btnVoucher" class="active" onclick="setVoucher()">Voucher</button>
+      <button type="button" id="btnMember" onclick="setMember()">Member</button>
+    </div>
+    -->
+    
+    <form name="login" id="loginForm" action="$(link-login-only)" method="post">
+
+      <!-- USERNAME -->
+      <div class="input-group">
+        <input type="text" id="username" name="username" placeholder=" " maxlength="10" autocomplete="username" required>
+        <label for="username">Username</label>
+      </div>
+
+      <!-- PASSWORD (Member mode only) -->
+      <div class="input-group" id="password-group">
+        <input type="password" id="password" name="password" placeholder=" " maxlength="10">
+        <label for="password">Password</label>
+        <button type="button" class="toggle-password" onclick="togglePassword()" aria-label="Tampilkan password">
+          <svg class="icon-eye" width="20" height="20" style="display:none;width:20px;height:20px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 12C4 7.8 7.8 5 12 5s8 2.8 9.5 7c-1.5 4.2-5.3 7-9.5 7s-8-2.8-9.5-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <svg class="icon-eye-off" width="20" height="20" style="width:20px;height:20px;display:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 12C4 7.8 7.8 5 12 5s8 2.8 9.5 7c-1.5 4.2-5.3 7-9.5 7s-8-2.8-9.5-7z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="3" y1="3" x2="21" y2="21"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- ERROR -->
+      $(if error)
+      <div class="error-message">$(error)</div>
+      $(endif)
+
+      <input type="hidden" name="dst" value="$(link-status)">
+
+      <div class="submit-row">
+        <button type="submit" class="btn btn-primary">Login</button>
+      </div>
+    </form>
+
+    <p class="note">
+      Harap simpan voucher anda sebelum masa aktif habis.
+    </p>
+
+    <div class="foot">
+      <div class="foot-title">Bantuan &amp; Layanan</div>
+      <div class="foot-numbers">
+        <span>0813-4777-7085</span>
+        <span>0831-5198-4977</span>
+      </div>
+    </div>
+
+  </div>
+<!--scrip 2 mode
+  <script>
+    function setVoucher() {
+      document.getElementById("password-group").classList.remove("show");
+      document.getElementById("btnVoucher").classList.add("active");
+      document.getElementById("btnMember").classList.remove("active");
+      var p = document.getElementById("password");
+      p.required = false;
+      p.disabled = false; // keep enabled so we can copy username->password on submit
+    }
+    function setMember() {
+      document.getElementById("password-group").classList.add("show");
+      document.getElementById("btnMember").classList.add("active");
+      document.getElementById("btnVoucher").classList.remove("active");
+      var p = document.getElementById("password");
+      p.required = true;
+      p.disabled = false;
+    }
+    window.addEventListener("load", function () {
+      setVoucher();
+      // VOUCHER MODE FIX: pada akun voucher Mikrotik (Mikhmon)
+      // username = password. Sebelum submit, isi password = username.
+      var form = document.getElementById("loginForm");
+      if (form) {
+        form.addEventListener("submit", function () {
+          var isVoucher = document.getElementById("btnVoucher").classList.contains("active");
+          if (isVoucher) {
+            var u = document.getElementById("username");
+            var p = document.getElementById("password");
+            p.value = u.value;
+          }
+        });
+      }
+    });
+  </script>
+  -->
+
+  <script>
+    window.addEventListener("load", function () {
+      var errorBox = document.querySelector(".error-message");
+      if (!errorBox) return;
+      var text = errorBox.innerText.toLowerCase();
+      if (text.includes("no more sessions"))   errorBox.innerText = "Akun sedang digunakan di perangkat lain";
+      else if (text.includes("invalid username")) errorBox.innerText = "Username atau password salah";
+      else if (text.includes("not responding"))   errorBox.innerText = "Server sedang bermasalah, coba lagi nanti";
+      else if (text.includes("uptime limit"))     errorBox.innerText = "Masa aktif sudah habis";
+      else if (text.includes("traffic limit"))    errorBox.innerText = "Kuota sudah habis";
+
+      errorBox.classList.add("shake");
+      setTimeout(function () { errorBox.classList.add("hide"); }, 3500);
+      setTimeout(function () { errorBox.style.display = "none"; }, 4500);
+    });
+  </script>
+
+  <script>
+    function togglePassword(ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      var input  = document.getElementById("password");
+      var eye    = document.querySelector(".icon-eye");
+      var eyeoff = document.querySelector(".icon-eye-off");
+      if (!input) return;
+      var hidden = input.getAttribute("type") === "password";
+      input.setAttribute("type", hidden ? "text" : "password");
+      if (eye)    eye.style.display    = hidden ? "block" : "none";
+      if (eyeoff) eyeoff.style.display = hidden ? "none"  : "block";
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      var btn = document.querySelector(".toggle-password");
+      if (btn) {
+        btn.addEventListener("click", togglePassword);
+        btn.addEventListener("touchend", togglePassword, { passive: false });
+      }
+    });
+  </script>
+
+</body>
+</html>

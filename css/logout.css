@@ -1,0 +1,48 @@
+/* =========================================================
+   LOGOUT — page-specific
+   ========================================================= */
+
+.logout-card { text-align: center; }
+
+.logout-title {
+  margin: 6px 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+.logout-sub {
+  margin: 0 0 22px;
+  font-size: 12px;
+  color: var(--ink-mute);
+  letter-spacing: 0.5px;
+}
+
+.logout-icon {
+  width: 96px;
+  height: 96px;
+  margin: 4px auto 22px;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  border: 1px solid rgba(224,72,72,0.35);
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.logout-icon::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(224,72,72,0.2);
+  animation: ringFade 2s ease-in-out infinite;
+}
+@keyframes ringFade {
+  0%,100% { opacity: 0.2; transform: scale(1); }
+  50%     { opacity: 0.6; transform: scale(1.06); }
+}
+.logout-icon svg {
+  width: 44px; height: 44px;
+  color: var(--danger);
+}

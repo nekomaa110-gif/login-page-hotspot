@@ -1,0 +1,41 @@
+/* =========================================================
+   ERROR — page-specific
+   ========================================================= */
+
+.error-card { text-align: center; }
+
+.error-icon {
+  width: 84px; height: 84px;
+  margin: 4px auto 18px;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  border: 1px solid rgba(224,72,72,0.4);
+  display: grid;
+  place-items: center;
+  color: var(--danger);
+}
+.error-icon svg { width: 38px; height: 38px; }
+
+.error-code {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.error-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 1px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.error-detail {
+  margin: 0 0 22px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
